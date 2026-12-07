@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:vendas_app/src/application/ui/theme_viewmodel.dart';
 import 'package:vendas_app/src/application/ui/ui_config.dart';
 
 import 'dependencies.dart';
@@ -20,9 +21,9 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: appProviders,
-      child: MaterialApp(
+      builder: (context, _) => MaterialApp(
         title: 'Vendas App',
-        themeMode: ThemeMode.light,
+        themeMode: context.watch<ThemeViewModel>().mode,
         theme: UiConfig.lightTheme,
         darkTheme: UiConfig.darkTheme,
         debugShowCheckedModeBanner: false,
