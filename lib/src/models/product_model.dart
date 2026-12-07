@@ -17,6 +17,24 @@ class ProductModel {
     this.isFavorite = false,
   }) : id = id ?? const Uuid().v4();
 
+  Map<String, Object?> toMap() => {
+    'id': id,
+    'name': name,
+    'price': price,
+    'image_url': imageUrl,
+    'category': category,
+    'is_favorite': isFavorite ? 1 : 0,
+  };
+
+  factory ProductModel.fromMap(Map<String, Object?> map) => ProductModel(
+    id: map['id'] as String,
+    name: map['name'] as String,
+    price: (map['price'] as num).toDouble(),
+    imageUrl: map['image_url'] as String,
+    category: map['category'] as String,
+    isFavorite: map['is_favorite'] == 1,
+  );
+
   ProductModel copyWith({
     String? id,
     String? name,
